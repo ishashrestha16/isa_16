@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,16 +9,50 @@
 </head>
 
 <body>
-    <button onClick="throwDice();" type="button">Throw</button>
-   <p>Result: </p> 
+
+    <h1>Lasers and Feelings</h1>
+
+    <h2>Character Information</h2>
+
+    <label for="characterName">Character Name:</label>
+    <input type="text" id="characterName"
+           placeholder="Enter your character name">
+
+    <button onclick="saveCharacterName()" type="button">
+        Save Name
+    </button>
+
+    <p id="savedName"></p>
+
+    <h2>Dice Roller</h2>
+
+    <button onclick="throwDice();" type="button">
+        Throw
+    </button>
+
+    <p>Result:</p>
     <p id="result"></p>
 
-   <script>
-    function throwDice() {
-        let result = Math.floor((Math.random() * 6) + 1);
-        document.getElementById("result").innerText = result;
-        }
-   </script>
-</body>
+    <script>
 
+        function saveCharacterName() {
+            let name = document.getElementById("characterName").value;
+
+            if (name.trim() === "") {
+                document.getElementById("savedName").innerText =
+                    "Please enter a character name.";
+            } else {
+                document.getElementById("savedName").innerText =
+                    "Character name: " + name;
+            }
+        }
+
+        function throwDice() {
+            let result = Math.floor((Math.random() * 6) + 1);
+            document.getElementById("result").innerText = result;
+        }
+
+    </script>
+
+</body>
 </html>
